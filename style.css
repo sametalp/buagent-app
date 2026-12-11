@@ -198,3 +198,6 @@ body::before {
 .slot.live { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
 .slot.live span { color: var(--text); }
 .slot.changed { box-shadow: inset 0 0 0 1px var(--warn); }
+
+.card.material { text-decoration: none; color: inherit; }
+.card.material .name { font-size: 15px; font-weight: 500; }

@@ -76,7 +76,7 @@ function itemCard(item, { showLocation } = {}) {
   const time = item.all_day ? "All day" : fmtTime(at);
   return `<button class="card" data-open="item:${esc(item.key)}">
     <div class="main"><div class="course">${esc(item.course)}</div>
-      <div class="name">${esc(item.name)}${count(item.posts)}</div>${meta}</div>
+      <div class="name">${esc(item.name)}${count([...(item.posts || []), ...(item.materials || [])])}</div>${meta}</div>
     <div class="side"><div class="when">${esc(relDay(at))}</div><div class="time">${esc(time)}</div></div>
     <span class="chev">›</span></button>`;
 }
@@ -202,6 +202,13 @@ function postsHtml(posts) {
   return html;
 }
 
+function materialsHtml(materials) {
+  if (!materials || !materials.length) return "";
+  return section("Materials") + materials.map((m) => `<a class="card material" href="${esc(m.url)}" target="_blank" rel="noopener">
+      <div class="main"><div class="name">📄 ${esc(m.name)}</div><div class="meta">${esc(fmtDay(new Date(m.date)))}</div></div>
+      <span class="chev">›</span></a>`).join("");
+}
+
 const fact = (k, v) => `<div class="fact"><span>${esc(k)}</span><span>${esc(v)}</span></div>`;
 
 function openDetail(ref) {
@@ -217,7 +224,8 @@ function openDetail(ref) {
     head = `<div class="d-course">${esc(i.course)}</div><div class="d-name">${esc(i.name)}</div><div class="facts">
       ${fact(label, fmtDay(at))}${fact("Time", i.all_day ? "All day" : fmtTime(at))}
       ${i.tab === "exams" ? fact("Location", i.location || "–") : ""}</div>
-      ${i.url ? `<a class="link" href="${esc(i.url)}" target="_blank" rel="noopener">Open in Moodle ›</a>` : ""}`;
+      ${i.url ? `<a class="link" href="${esc(i.url)}" target="_blank" rel="noopener">Open in Moodle ›</a>` : ""}
+      ${materialsHtml(i.materials)}`;
     posts = i.posts;
   } else if (kind === "lecture") {
     const l = data.lectures.find((x) => x.id === id);
